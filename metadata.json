@@ -1,0 +1,5 @@
+{
+  "name": " Computer Lab Booking System V2",
+  "description": "A comprehensive system for managing computer lab bookings for students and teachers, featuring real-time availability and admin approvals.",
+  "requestFramePermissions": []
+}

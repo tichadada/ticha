@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "Booking": {
+      "title": "Booking",
+      "description": "A computer lab seat booking",
+      "type": "object",
+      "properties": {
+        "seatId": { "type": "number" },
+        "periodId": { "type": "number" },
+        "date": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentClass": { "type": "string" },
+        "studentPhone": { "type": "string" },
+        "purpose": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "timestamp": { "type": "string" },
+        "uid": { "type": "string" }
+      },
+      "required": ["seatId", "periodId", "date", "studentName", "studentClass", "status", "timestamp", "uid"]
+    },
+    "PeriodStatus": {
+      "title": "PeriodStatus",
+      "description": "Status of periods for a specific date",
+      "type": "object",
+      "properties": {
+        "statuses": {
+          "type": "object",
+          "description": "Map of period ID to status"
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Collection of computer lab bookings"
+    },
+    "/periodStatuses/{date}": {
+      "schema": "PeriodStatus",
+      "description": "Collection of period statuses for each date"
+    }
+  }
+}
